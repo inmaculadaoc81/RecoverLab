@@ -63,7 +63,7 @@ gtag('config','G-20HX03CKP8');
 </div>
 </div></section>
 
-<section id="contacto"><div class="wrap formgrid"><div><div class="tag">Cuéntanos qué necesitas recuperar</div><h2 class="title">No necesitas saber qué avería tiene.</h2><p class="lead">Dinos qué ha pasado y qué información necesitas volver a tener.</p><p><b>Teléfono:</b><br><a href="tel:+34914468503">+34 914 46 85 03</a></p></div><div class="formbox"><form action="/api/contacto" method="post"><label>Nombre<input name="nombre" required></label><label>Teléfono<input name="telefono" required></label><label>Correo electrónico<input type="email" name="email" required></label><label>Equipo<select name="equipo"><option>MacBook</option><option>MacBook Air</option><option>MacBook Pro</option><option>iMac</option><option>Mac mini / Mac Pro</option><option>Otro</option></select></label><label class="full">¿Qué ha ocurrido y qué necesitas recuperar?<textarea name="mensaje" required></textarea></label><label class="full privacy-check"><input type="checkbox" name="privacidad" required> Acepto la <a class="privacy-link" href="https://kelatos.com/privacy-policy/" target="_blank" rel="noopener">política de privacidad</a></label><button class="submit full" type="submit">Enviar consulta</button></form></div></div></section>
+<section id="contacto"><div class="wrap formgrid"><div><div class="tag">Cuéntanos qué necesitas recuperar</div><h2 class="title">No necesitas saber qué avería tiene.</h2><p class="lead">Dinos qué ha pasado y qué información necesitas volver a tener.</p><p><b>Teléfono:</b><br><a href="tel:+34914468503">+34 914 46 85 03</a></p></div><div class="formbox"><form action="/api/contacto" method="post" id="recoverlab-contact-form"><input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" value=""><input type="hidden" name="ts" id="recoverlab-ts" value=""><label>Nombre<input name="nombre" required></label><label>Teléfono<input name="telefono" required></label><label>Correo electrónico<input type="email" name="email" required></label><label>Equipo<select name="equipo"><option>MacBook</option><option>MacBook Air</option><option>MacBook Pro</option><option>iMac</option><option>Mac mini / Mac Pro</option><option>Otro</option></select></label><label class="full">¿Qué ha ocurrido y qué necesitas recuperar?<textarea name="mensaje" required></textarea></label><label class="full privacy-check"><input type="checkbox" name="privacidad" required> Acepto la <a class="privacy-link" href="https://kelatos.com/privacy-policy/" target="_blank" rel="noopener">política de privacidad</a></label><button class="submit full" type="submit">Enviar consulta</button></form></div></div></section>
 
 <section class="soft"><div class="wrap"><div class="tag">Dónde estamos</div><h2 class="title">RecoverLab en Madrid</h2><iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2890.397556574774!2d-3.7140216243228568!3d40.4377133543625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422921ea8f7613%3A0x348752a4fa47e589!2sKelatos%20Inform%C3%A1tica!5e1!3m2!1ses-419!2ses!4v1787330298581!5m2!1ses-419!2ses" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>
 </main>
@@ -123,6 +123,10 @@ createChat({
   var a=document.getElementById('cookie-accept'); if(a) a.addEventListener('click',function(){setConsent('accepted')});
   var r=document.getElementById('cookie-reject'); if(r) r.addEventListener('click',function(){setConsent('rejected')});
   var c=document.getElementById('cookie-close'); if(c) c.addEventListener('click',function(){setConsent('dismissed')});
+})();
+(function(){
+  var ts=document.getElementById('recoverlab-ts');
+  if(ts) ts.value=Date.now();
 })();
 </script>
 </body></html>
